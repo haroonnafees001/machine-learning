@@ -1,99 +1,102 @@
-🏦 Banking Loan Default Classification
+# 🏦 Banking Loan Default Classification
 
-📌 Project Overview
+## 📌 Project Overview
 
-This project focuses on building a Machine Learning classification model to predict whether a banking customer is likely to default on a loan.
+This project focuses on developing a Machine Learning classification model to predict whether a banking customer is likely to default on a loan.
 
-A Logistic Regression algorithm is used to classify potential loan defaults (Loan_Default) based on customer banking and financial information.
+A Logistic Regression algorithm is used to predict potential loan defaults (`Loan_Default`) based on customers' banking and financial information.
 
-📊 Dataset Information
+## 📊 Dataset Information
 
-* Dataset: Banking_Classification.csv
-* Total Rows: 6,000
-* Total Columns: 11
-* Target Variable: Loan_Default
-* Problem Type: Binary Classification
+- **Dataset:** `Banking_Classification.csv`
+- **Total Rows:** 6,000
+- **Total Columns:** 11
+- **Target Variable:** `Loan_Default`
+- **Problem Type:** Binary Classification
 
-⚙️ Project Methodology
+## ⚙️ Project Methodology
 
-1. Data Loading and Exploration
+### 1. Data Loading and Exploration
 
-* Loaded the dataset using Pandas.
-* Examined data types, dataset dimensions, and descriptive statistics.
-* Checked for missing values.
+- Loaded the dataset using Pandas.
+- Examined data types, dataset dimensions, and descriptive statistics.
+- Identified and checked for missing values.
 
-2. Feature and Target Selection
+### 2. Feature and Target Selection
 
-* Separated Loan_Default as the target variable.
-* Stored independent variables in feature matrix X.
-* Dropped Customer_ID because it was not relevant for prediction.
+- Separated `Loan_Default` as the target variable.
+- Stored independent variables in the feature matrix (`X`).
+- Dropped the `Customer_ID` column because it was not relevant for prediction.
 
-3. Train-Test Splitting
+### 3. Train-Test Splitting
 
-Used stratified sampling to divide the dataset while maintaining class distribution.
+Used stratified sampling to divide the dataset while maintaining the original class distribution.
 
-Dataset	Percentage	Records
-Training	80%	4,800
-Testing	20%	1,200
+| Dataset | Percentage | Records |
+|---|---|---:|
+| Training | 80% | 4,800 |
+| Testing | 20% | 1,200 |
 
-4. Handling Missing Values
+### 4. Handling Missing Values
 
-Used SimpleImputer to handle missing values.
+Used `SimpleImputer` to handle missing values.
 
-Numerical Features:
+**Numerical Features:**
+- `Monthly_Income`
+- `Existing_Loan_Amount`
 
-* Monthly_Income
-* Existing_Loan_Amount
+**Imputation Method:** Median Imputation
 
-Method: Median Imputation
+**Categorical Features:**
+- `Employment_Type`
+- `Income_Level`
 
-Categorical Features:
+**Imputation Method:** Most Frequent (Mode) Imputation
 
-* Employment_Type
-* Income_Level
+### 5. Feature Encoding
 
-Method: Most Frequent (Mode) Imputation
+**One-Hot Encoding:**
+- `Employment_Type`
+- `Account_Type`
 
-5. Feature Encoding
+**Ordinal Encoding:**
 
-One-Hot Encoding:
+| Income Level | Encoded Value |
+|---|---:|
+| Low | 0 |
+| Medium | 1 |
+| High | 2 |
 
-* Employment_Type
-* Account_Type
+### 6. Feature Scaling
 
-Ordinal Encoding:
+Applied `StandardScaler` to standardize the features.
 
-Income Level	Encoded Value
-Low	0
-Medium	1
-High	2
+- Mean = 0
+- Standard Deviation = 1
 
-6. Feature Scaling
+This transformation ensures that all features are on a comparable scale.
 
-Applied StandardScaler to standardize the features.
+### 7. Model Training
 
-* Mean = 0
-* Standard Deviation = 1
+- **Algorithm:** Logistic Regression
+- Trained the model using the training dataset.
+- Generated predictions using the testing dataset.
 
-7. Model Training
+### 8. Model Evaluation
 
-* Algorithm: Logistic Regression
-* Trained the model using the training dataset.
-* Generated predictions using the testing dataset.
+Evaluated the model's performance using the following metrics:
 
-8. Model Evaluation
+| Metric | Result |
+|---|---|
+| Accuracy | ~76% |
+| MAE | 0.2408 |
+| Precision | Classification Report |
+| Recall | Classification Report |
+| F1-Score | Classification Report |
 
-Evaluated model performance using:
+## 🔄 Machine Learning Workflow
 
-Metric	Result
-Accuracy	~76%
-MAE	0.2408
-Precision	Classification Report
-Recall	Classification Report
-F1-Score	Classification Report
-
-🔄 Machine Learning Workflow
-
+```text
 Raw Dataset
      |
      v
@@ -129,44 +132,3 @@ Model Evaluation
      v
 Accuracy, MAE, Precision,
 Recall & F1-Score
-
-🛠️ Technologies and Libraries
-
-* Python
-* Pandas
-* NumPy
-* Matplotlib
-* Seaborn
-* Scikit-learn
-
-📚 Machine Learning Concepts Used
-
-* Data Preprocessing
-* Missing Value Imputation
-* One-Hot Encoding
-* Ordinal Encoding
-* Feature Scaling
-* Stratified Train-Test Split
-* Logistic Regression
-* Classification Evaluation Metrics
-
-📈 Key Learning Outcomes
-
-* Learned how to explore and preprocess banking datasets.
-* Handled missing values in numerical and categorical columns.
-* Applied categorical feature encoding techniques.
-* Standardized features using StandardScaler.
-* Built a Logistic Regression classification model.
-* Evaluated model performance using classification metrics.
-
-🎯 Conclusion
-
-The Logistic Regression model achieved approximately 76% accuracy in predicting potential loan defaults.
-
-This project demonstrates an end-to-end Machine Learning workflow, from data preprocessing to model training and evaluation.
-
-👨‍💻 Author
-
-Banking Loan Default Classification
-
-Machine Learning Classification Project.
